@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>马年新春互动</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    background:linear-gradient(45deg,#d32f2f,#ff5722,#ffb74d);
+    background-size:300% 300%;
+    animation:bgGradient 8s infinite alternate;
+    min-height:100vh;
+    font-family:"Microsoft YaHei",sans-serif;
+    padding:50px 20px;
+    position:relative;
+    overflow-x:hidden;
+}
+@keyframes bgGradient{
+    0%{background-position:0% 50%}
+    100%{background-position:100% 50%}
+}
+/* 雪花 */
+.snow{
+    position:fixed;
+    top:-10%;
+    z-index:1;
+    color:#fff;
+    animation:snowFall linear infinite;
+    opacity:0.8;
+}
+@keyframes snowFall{
+    0%{transform:translateY(0) rotate(0deg)}
+    100%{transform:translateY(100vh) rotate(360deg)}
+}
+/* 小马 */
+.horse{
+    position:fixed;
+    width:70px;
+    height:60px;
+    background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80"><path fill="%23ffeb3b" d="M70,20 Q80,5 90,20 Q85,30 80,40 Q75,50 65,55 Q55,60 45,50 Q35,40 30,50 Q25,60 15,55 Q5,50 10,35 Q15,20 25,20 Q35,20 40,10 Q45,0 55,10 Q60,20 70,20 Z"/></svg>') no-repeat center;
+    background-size:contain;
+    animation:horseRun 15s linear infinite;
+    z-index:2;
+}
+@keyframes horseRun{
+    0%{left:-10%;top:10%}
+    50%{left:110%;top:25%}
+    50.1%{left:110%;top:65%}
+    100%{left:-10%;top:80%}
+}
+.box{
+    max-width:650px;
+    margin:0 auto;
+    text-align:center;
+    background:rgba(255,255,255,0.95);
+    padding:45px;
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(0,0,0,0.25);
+    position:relative;
+    z-index:10;
+    backdrop-filter:blur(5px);
+}
+h2{
+    font-size:38px;
+    color:#c62828;
+    margin-bottom:40px;
+    text-shadow:0 0 10px rgba(255,215,0,0.5);
+}
+.btns{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+}
+.btns button{
+    padding:20px 40px;
+    font-size:22px;
+    font-weight:bold;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    background:linear-gradient(180deg,#ffd700,#ff9800);
+    color:#c62828;
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+.btns button:hover{
+    transform:scale(1.08);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+#wishText{
+    width:100%;
+    height:140px;
+    padding:20px;
+    font-size:18px;
+    border:3px solid #ff7043;
+    border-radius:15px;
+    resize:none;
+    margin-bottom:20px;
+    outline:none;
+}
+.sendWish{
+    padding:15px 35px;
+    background:linear-gradient(180deg,#c62828,#d32f2f);
+    color:#fff;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:18px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+.sendWish:hover{
+    transform:scale(1.05);
+}
+/* 弹窗 */
+.mask{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+.pop{
+    background:#fff;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    max-width:380px;
+    box-shadow:0 0 30px rgba(255,215,0,0.5);
+    animation:popScale 0.3s ease-out;
+}
+@keyframes popScale{
+    from{transform:scale(0.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+.pop p{
+    font-size:28px;
+    color:#c62828;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+.pop button{
+    padding:12px 30px;
+    background:linear-gradient(180deg,#ffd700,#ff9800);
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    color:#c62828;
+}
+/* 红包抖动 */
+.shake{animation:shake 0.5s}
+@keyframes shake{
+    0%,100%{transform:rotate(0)}
+    25%{transform:rotate(-5deg)}
+    75%{transform:rotate(5deg)}
+}
+</style>
+</head>
+<body>
+<div class="snowbg"></div>
+<div class="horse"></div>
+<div class="box">
+    <h2>🧨 马年新春互动乐园 🧨</h2>
+    <div class="btns">
+        <button onclick="openRedPacket()">🧧 拆红包</button>
+        <button onclick="showFireworks()">🎆 放烟花</button>
+    </div>
+    <textarea id="wishText" placeholder="写下你的马年专属祝福吧～"></textarea>
+    <button class="sendWish" onclick="sendWish()">✉️ 发送祝福</button>
+</div>
+
+<div class="mask" id="mask">
+    <div class="pop">
+        <p id="msg"></p>
+        <button onclick="closeMask()">关闭</button>
+    </div>
+</div>
+
+<script>
+const texts = [
+    "马年大吉！万事顺意",
+    "策马扬鞭！前途似锦",
+    "一马当先！顺心如意",
+    "龙马精神！岁岁安康",
+    "马不停蹄，健康平安"
+];
+
+function openRedPacket(){
+    document.querySelector(".btns button:first-child").classList.add("shake");
+    setTimeout(()=>document.querySelector(".btns button:first-child").classList.remove("shake"),500);
+    const rnd = Math.floor(Math.random()*texts.length);
+    showMsg(texts[rnd]);
+}
+
+function showFireworks(){
+    showMsg("🎆 烟花绽放！马年大吉，岁岁平安！");
+}
+
+function sendWish(){
+    const t = document.getElementById("wishText").value.trim();
+    if(t) showMsg("祝福已送达："+t);
+    else showMsg("请写下你的暖心祝福～");
+}
+
+function showMsg(str){
+    document.getElementById("msg").innerText = str;
+    document.getElementById("mask").style.display = "flex";
+}
+
+function closeMask(){
+    document.getElementById("mask").style.display = "none";
+}
+
+//雪花生成
+function createSnow(){
+    const snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.innerText = '❄';
+    const size = Math.random() * 14 + 10;
+    snow.style.fontSize = size + 'px';
+    snow.style.left = Math.random() * 100 + '%';
+    snow.style.animationDuration = Math.random() * 6 + 5 + 's';
+    document.body.appendChild(snow);
+    setTimeout(()=>snow.remove(),10000);
+}
+setInterval(createSnow,350);
+</script>
+</body>
+</html>

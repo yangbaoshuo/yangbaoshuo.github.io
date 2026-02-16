@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>喜迎马年 · 开启新一年</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    background:linear-gradient(45deg,#ff2c2c,#ff6b35,#ff9500);
+    background-size:300% 300%;
+    animation:bgGradient 8s infinite alternate;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:"Microsoft YaHei",sans-serif;
+    overflow:hidden;
+}
+@keyframes bgGradient{
+    0%{background-position:0% 50%}
+    100%{background-position:100% 50%}
+}
+.container{text-align:center;position:relative;z-index:10}
+.title{
+    font-size:52px;
+    color:#fff;
+    text-shadow:0 0 15px #ffeb3b,0 0 25px #ffc107;
+    margin-bottom:50px;
+    animation:titleShine 3s infinite alternate;
+}
+@keyframes titleShine{
+    from{filter:brightness(1)}
+    to{filter:brightness(1.3)}
+}
+.btn{
+    background:linear-gradient(180deg,#ffd700,#ff9800);
+    color:#c62828;
+    font-size:32px;
+    font-weight:bold;
+    padding:25px 70px;
+    border:none;
+    border-radius:60px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25),0 0 20px rgba(255,215,0,0.5);
+    cursor:pointer;
+    transition:all 0.3s;
+    position:relative;
+    overflow:hidden;
+}
+.btn:hover{
+    transform:scale(1.12);
+    box-shadow:0 15px 35px rgba(0,0,0,0.35),0 0 30px rgba(255,215,0,0.7);
+}
+/* 雪花样式 */
+.snow{
+    position:fixed;
+    top:-10%;
+    z-index:1;
+    color:#fff;
+    animation:snowFall linear infinite;
+    opacity:0.8;
+}
+@keyframes snowFall{
+    0%{transform:translateY(0) rotate(0deg)}
+    100%{transform:translateY(100vh) rotate(360deg)}
+}
+/* 小马动画 */
+.horse{
+    position:fixed;
+    width:60px;
+    height:50px;
+    background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80"><path fill="%23ffd700" d="M70,20 Q80,5 90,20 Q85,30 80,40 Q75,50 65,55 Q55,60 45,50 Q35,40 30,50 Q25,60 15,55 Q5,50 10,35 Q15,20 25,20 Q35,20 40,10 Q45,0 55,10 Q60,20 70,20 Z"/></svg>') no-repeat center;
+    background-size:contain;
+    animation:horseRun 12s linear infinite;
+    z-index:2;
+}
+@keyframes horseRun{
+    0%{left:-10%;top:20%}
+    50%{left:110%;top:15%}
+    50.1%{left:110%;top:70%}
+    100%{left:-10%;top:65%}
+}
+</style>
+</head>
+<body>
+<div class="horse"></div>
+<div class="container">
+    <h1 class="title">🐎 喜迎马年 · 开启新你的一年</h1>
+    <button class="btn" onclick="location.href='second.html'">🧧 开启新一年</button>
+</div>
+
+<script>
+//雪花生成
+function createSnow(){
+    const snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.innerText = '❄';
+    const size = Math.random() * 15 + 10;
+    snow.style.fontSize = size + 'px';
+    snow.style.left = Math.random() * 100 + '%';
+    snow.style.animationDuration = Math.random() * 5 + 5 + 's';
+    document.body.appendChild(snow);
+    setTimeout(()=>snow.remove(),10000);
+}
+setInterval(createSnow,300);
+</script>
+</body>
+</html>
